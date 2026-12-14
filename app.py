@@ -20,30 +20,36 @@ DATABASE_PATH = BASE_DIR / "daily_table.db"
 MENU = [
     {
         "id": "market-bowl",
-        "name": "Market bowl",
-        "description": "Roast chicken, warm grains, crisp greens and a bright herb sauce.",
-        "dietary": ["High protein", "Balanced"],
-        "allergens": ["Dairy"],
+        "name": "Breakfast · Syrniki",
+        "description": "Soft cottage cheese pancakes with sour cream and berry sauce.",
+        "dietary": ["Breakfast", "Cottage cheese and berries"],
+        "allergens": ["Dairy, eggs, gluten"],
         "color": "sage",
         "symbol": "01",
+        "meal": "Завтрак",
+        "image": "/img/syrniki-300x200.png",
     },
     {
         "id": "garden-plate",
-        "name": "Garden plate",
-        "description": "Seasonal vegetables, golden chickpeas and lemon tahini.",
-        "dietary": ["Vegetarian", "Plant-forward"],
-        "allergens": ["Sesame"],
+        "name": "Lunch · Spaghetti Bolognese",
+        "description": "Spaghetti with a hearty tomato and meat sauce.",
+        "dietary": ["Lunch", "Hearty meal"],
+        "allergens": ["Gluten"],
         "color": "orange",
         "symbol": "02",
+        "meal": "Обед",
+        "image": "/img/spagetti-boloneze-300x200.png",
     },
     {
         "id": "slow-lunch",
-        "name": "Slow lunch",
-        "description": "A comforting daily plate, cooked simply and packed fresh.",
-        "dietary": ["Made fresh", "No fuss"],
-        "allergens": ["Ask us for details"],
+        "name": "Dinner · Chicken Noodle Soup",
+        "description": "Light chicken broth with chicken, vegetables and noodles.",
+        "dietary": ["Dinner", "Chicken and vegetables"],
+        "allergens": ["Gluten"],
         "color": "pink",
         "symbol": "03",
+        "meal": "Ужин",
+        "image": "/img/kurinyj-sup-lapsha-300x200.png",
     },
 ]
 
@@ -82,6 +88,7 @@ async def lifespan(_: FastAPI):
 
 app = FastAPI(title="Daily Table API", version="1.0.0", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+app.mount("/img", StaticFiles(directory=BASE_DIR / "img"), name="img")
 
 
 class OrderRequest(BaseModel):

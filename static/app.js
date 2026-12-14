@@ -45,9 +45,9 @@ const translations = {
 };
 
 const menuTranslations = {
-  "market-bowl": { name: ["Боул с курицей", "Тауық еті қосылған боул"], description: ["Запечённая курица, тёплая крупа, свежая зелень и ароматный травяной соус.", "Пеште піскен тауық еті, жылы жарма, көк шөп және хош иісті соус."], tags: [["Много белка", "Ақуызға бай"], ["Сбалансированное", "Теңгерімді"]], allergens: [["Молочные продукты", "Сүт өнімдері"]] },
-  "garden-plate": { name: ["Овощная тарелка", "Көкөніс табағы"], description: ["Сезонные овощи, золотистый нут и тахини с лимоном.", "Маусымдық көкөністер, алтын түстес ноқат және лимон қосылған тахини."], tags: [["Вегетарианское", "Вегетариандық"], ["Больше растений", "Өсімдік тағамдары"]], allergens: [["Кунжут", "Күнжіт"]] },
-  "slow-lunch": { name: ["Домашний обед", "Үйдегідей түскі ас"], description: ["Сытное блюдо на каждый день — просто приготовлено и упаковано свежим.", "Күнделікті тойымды ас — қарапайым дайындалып, жаңадан қапталады."], tags: [["Свежеприготовлено", "Жаңа дайындалған"], ["Без лишнего", "Артық әуресіз"]], allergens: [["Уточните у нас", "Бізден нақтылаңыз"]] },
+  "market-bowl": { name: ["Сырники на завтрак", "Таңғы асқа арналған сырники"], description: ["Нежные сырники со сметаной и ягодным соусом.", "Қаймақ пен жидек соусы қосылған жұмсақ сырники."], tags: [["Завтрак", "Таңғы ас"], ["Творог и ягоды", "Ірімшік пен жидектер"]], allergens: [["Молочные продукты, яйца, глютен", "Сүт өнімдері, жұмыртқа, глютен"]] },
+  "garden-plate": { name: ["Спагетти болоньезе", "Болоньезе спагеттиі"], description: ["Спагетти с мясным томатным соусом.", "Ет қосылған қызанақ тұздығындағы спагетти."], tags: [["Обед", "Түскі ас"], ["Сытное блюдо", "Тойымды тағам"]], allergens: [["Глютен", "Глютен"]] },
+  "slow-lunch": { name: ["Куриный суп с лапшой", "Тауық еті мен кеспе сорпасы"], description: ["Лёгкий куриный бульон с курицей, овощами и лапшой.", "Тауық еті, көкөністер мен кеспе қосылған жеңіл сорпа."], tags: [["Ужин", "Кешкі ас"], ["Курица и овощи", "Тауық еті мен көкөністер"]], allergens: [["Глютен", "Глютен"]] },
 };
 
 const originalTextNodes = [];
@@ -151,7 +151,13 @@ function renderMenu(items) {
   const grid = document.querySelector("#menu-grid");
   if (!grid) return;
   grid.replaceChildren();
-  items.forEach((item) => {
+  const mealPhotos = [
+    { label: ["Завтрак", "Таңғы ас", "Breakfast"], image: "/img/syrniki-300x200.png" },
+    { label: ["Обед", "Түскі ас", "Lunch"], image: "/img/spagetti-boloneze-300x200.png" },
+    { label: ["Ужин", "Кешкі ас", "Dinner"], image: "/img/kurinyj-sup-lapsha-300x200.png" },
+  ];
+  items.forEach((item, itemIndex) => {
+    const mealPhoto = mealPhotos[itemIndex];
     const local = state.language === "en" ? null : menuTranslations[item.id];
     const index = state.language === "kk" ? 1 : 0;
     const card = document.createElement("article");
@@ -159,7 +165,21 @@ function renderMenu(items) {
     const art = document.createElement("div");
     art.className = `meal-art ${item.color}`;
     art.setAttribute("aria-hidden", "true");
-    art.innerHTML = `<span class="meal-number">DAILY TABLE / ${item.symbol}</span><div class="meal-plate"><div class="meal-ingredients"></div></div><span class="meal-mark">✳</span>`;
+    if (mealPhoto) {
+      const photo = document.createElement("img");
+      photo.className = "meal-photo";
+      photo.src = mealPhoto.image;
+      photo.alt = mealPhoto.label[state.language === "kk" ? 1 : state.language === "en" ? 2 : 0];
+      photo.loading = "lazy";
+      const mealName = document.createElement("span");
+      mealName.className = "meal-number";
+      mealName.textContent = mealPhoto.label[state.language === "kk" ? 1 : state.language === "en" ? 2 : 0];
+      art.append(photo, mealName);
+    }
+    const mark = document.createElement("span");
+    mark.className = "meal-mark";
+    mark.textContent = "✳";
+    art.append(mark);
     const title = document.createElement("h3");
     title.textContent = local ? local.name[index] : item.name;
     const description = document.createElement("p");

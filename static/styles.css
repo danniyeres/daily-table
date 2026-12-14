@@ -109,6 +109,7 @@ button { color: inherit; }
 .menu-card:nth-child(2) { animation-delay: .07s; }
 .menu-card:nth-child(3) { animation-delay: .14s; }
 .meal-art { height: 190px; position: relative; overflow: hidden; background: #e4e4d4; display: grid; place-items: center; }
+.meal-photo { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
 .meal-art.sage { background: #dde2d0; }
 .meal-art.orange { background: #eee0cc; }
 .meal-art.pink { background: #eadbd0; }
